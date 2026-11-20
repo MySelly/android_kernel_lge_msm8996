@@ -451,6 +451,10 @@ sdm630-mtp.dtb \
         sda630-pm660a-qrd-hdk.dtb
 endif
 
+# LG Electronics MSM8996 (G5 / H850) device trees live in their own
+# directory so they cannot collide with the sdm660/msm8998 files here.
+dts-dirs += lge-msm8996
+
 always		:= $(dtb-y)
 subdir-y	:= $(dts-dirs)
 clean-files    := *.dtb *.dtbo
