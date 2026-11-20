@@ -11,8 +11,10 @@ ifeq ($(CONFIG_MACH_LGE_H850),y)
 DTS_TARGET := g5/h1_global
 endif
 
-ALL_DTS := $(notdir $(wildcard $(srctree)/$(src)/$(DTS_TARGET)/*.dts))
-dtb-y += $(patsubst %.dts,%.dtb,$(ALL_DTS))
+# Build only the 4.19 bring-up DT for now.  The imported 4.4 vendor DTs in
+# the same directory stay as the reference source and are not built.
+DTS_FILES := msm8996-h1_global-4.19
+dtb-y += $(addsuffix .dtb,$(DTS_FILES))
 
 DTB_LIST := $(dtb-y)
 
