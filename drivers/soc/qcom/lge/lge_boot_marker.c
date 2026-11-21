@@ -32,6 +32,7 @@
 #define LGE_BAND_HEIGHT		48
 
 static int lge_probe_stage = -1;
+static int lge_panic_stage = -1;
 static bool lge_markers;
 
 static void lge_poweroff(void)
@@ -48,6 +49,8 @@ void lge_boot_probe_now(int stage)
 {
 	if (lge_probe_stage == stage)
 		lge_poweroff();
+	if (lge_panic_stage == stage)
+		panic("LGE bring-up probe at stage %d", stage);
 }
 
 static void lge_paint_band(int band, u32 colour)
@@ -70,6 +73,8 @@ static void lge_paint_band(int band, u32 colour)
 static int __init lge_probe_setup(char *str){
 	if (!strncmp(str, "off", 3))
 		lge_probe_stage = simple_strtol(str + 3, NULL, 10);
+	else if (!strncmp(str, "panic", 5))
+		lge_panic_stage = simple_strtol(str + 5, NULL, 10);
 	else if (!strcmp(str, "marker"))
 		lge_markers = true;
 
@@ -86,6 +91,8 @@ static void lge_stage(int stage, int band, u32 colour)
 		lge_paint_band(band, colour);
 	if (lge_probe_stage == stage)
 		lge_poweroff();
+	if (lge_panic_stage == stage)
+		panic("LGE bring-up probe at stage %d", stage);
 }
 
 static int __init lge_marker_early(void)
