@@ -21,9 +21,12 @@
 	model = "LG G5 (H850)";
 	compatible = "qcom,msm8996-mtp", "qcom,msm8996", "qcom,mtp";
 
-	/* Values the H850 bootloader matches the appended DTB against. */
+	/* Values the H850 bootloader matches the appended DTB against.
+	 * pmic-id cell 2 is the PMI8996 (0x10013) as in the stock DT, not
+	 * the PMI8994 (0x2000a) used by the generic 8996 reference DTs.
+	 */
 	qcom,msm-id = <246 0x30001>;
-	qcom,pmic-id = <0x20009 0x2000A 0x0 0x0>;
+	qcom,pmic-id = <0x20009 0x10013 0x0 0x0>;
 
 	aliases {
 		serial0 = &blsp2_uart1;

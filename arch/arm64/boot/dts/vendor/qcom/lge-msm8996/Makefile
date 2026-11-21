@@ -10,7 +10,8 @@ dtb-$(CONFIG_MACH_LGE_H850) += \
 	msm8996-h1_global_rev-1.0-4.19.dtb \
 	msm8996-h1_global_rev-a-4.19.dtb \
 	msm8996-h1_global_rev-b-4.19.dtb \
-	msm8996-h1_global_evb-a-4.19.dtb
+	msm8996-h1_global_evb-a-4.19.dtb \
+	msm8996-h1_global_evb-a_v3.0-4.19.dtb
 
 always := $(dtb-y)
 clean-files := *.dtb
