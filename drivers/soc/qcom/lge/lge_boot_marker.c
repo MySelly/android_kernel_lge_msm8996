@@ -43,6 +43,13 @@ static void lge_poweroff(void)
 	arm_smccc_smc(0x84000009, 0, 0, 0, 0, 0, 0, 0, &res);
 }
 
+/* Called from init/main.c: rootfs mounted, userspace /init is next. */
+void lge_boot_probe_now(int stage)
+{
+	if (lge_probe_stage == stage)
+		lge_poweroff();
+}
+
 static void lge_paint_band(int band, u32 colour)
 {
 	void __iomem *fb;
@@ -60,8 +67,7 @@ static void lge_paint_band(int band, u32 colour)
 	iounmap(fb);
 }
 
-static int __init lge_probe_setup(char *str)
-{
+static int __init lge_probe_setup(char *str){
 	if (!strncmp(str, "off", 3))
 		lge_probe_stage = simple_strtol(str + 3, NULL, 10);
 	else if (!strcmp(str, "marker"))

@@ -1105,6 +1105,15 @@ static int __ref kernel_init(void *unused)
 
 	rcu_end_inkernel_boot();
 
+#ifdef CONFIG_LGE_BOOT_MARKER
+	{
+		/* Bring-up probe: rootfs/ramdisk is mounted, /init is next. */
+		extern void lge_boot_probe_now(int stage);
+
+		lge_boot_probe_now(6);
+	}
+#endif
+
 	if (ramdisk_execute_command) {
 		ret = run_init_process(ramdisk_execute_command);
 		if (!ret)
