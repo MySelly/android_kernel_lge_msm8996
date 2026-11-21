@@ -1,16 +1,18 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /*
- * LG G5 (H850 / h1_global) - 4.19 bring-up device tree.
+ * LG G5 (H850 / h1_global) - 4.19 bring-up, common board description.
  *
- * This tree is built on the mainline MSM8996 SoC description that ships
- * with the 4.19 kernel, not on the 4.4 vendor description.  It is the
- * M1 (boot-to-console) subset: CPUs, GIC/timer, GCC/MMCC, pinctrl, RPM
- * (SMEM/GLINK/SMD-RPM), PM8994 regulators, the BLSP2 UART2 console and
- * UFS.  Board peripherals (display, touch, audio, camera, Wi-Fi, ...)
- * are added in the following milestones.
+ * Built on the mainline MSM8996 SoC description that ships with the 4.19
+ * kernel, not on the 4.4 vendor description.  M1 (boot-to-console) subset:
+ * CPUs, GIC/timer, GCC/MMCC, pinctrl, RPM (SMEM/GLINK/SMD-RPM), PM8994
+ * regulators, the BLSP2 UART2 console and UFS.  Board peripherals
+ * (display, touch, audio, camera, Wi-Fi, ...) are added in later
+ * milestones.
+ *
+ * The per-revision .dts wrappers only differ in qcom,board-id: the stock
+ * LG image ships one DTB per h1_global revision so aboot can select the
+ * one that matches the phone.
  */
-
-/dts-v1/;
 
 #include "../../../qcom/msm8996.dtsi"
 #include "../../../qcom/pm8994.dtsi"
@@ -22,7 +24,6 @@
 	/* Values the H850 bootloader matches the appended DTB against. */
 	qcom,msm-id = <246 0x30001>;
 	qcom,pmic-id = <0x20009 0x2000A 0x0 0x0>;
-	qcom,board-id = <0xc08 0>;
 
 	aliases {
 		serial0 = &blsp2_uart1;

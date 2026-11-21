@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/* LG G5 (H850 / h1_global) - 4.19 bring-up, rev-a board. */
+
+/dts-v1/;
+
+#include "msm8996-h1_global-4.19.dtsi"
+
+/ {
+	qcom,board-id = <0xA08 0>;
+};
