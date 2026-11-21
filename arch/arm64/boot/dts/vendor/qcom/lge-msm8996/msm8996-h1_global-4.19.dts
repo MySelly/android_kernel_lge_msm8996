@@ -12,8 +12,8 @@
 
 /dts-v1/;
 
-#include "../../../../../qcom/msm8996.dtsi"
-#include "../../../../../qcom/pm8994.dtsi"
+#include "../../../qcom/msm8996.dtsi"
+#include "../../../qcom/pm8994.dtsi"
 
 / {
 	model = "LG G5 (H850)";
@@ -42,6 +42,6 @@
 	status = "okay";
 };
 
-&ufshc {
+&{/soc/ufshc@624000} {
 	status = "okay";
 };
