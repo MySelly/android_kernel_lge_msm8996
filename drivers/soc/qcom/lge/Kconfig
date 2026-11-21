@@ -214,6 +214,14 @@ config MACH_MSM8996_ELSA_DCM_JP
 
 endmenu
 
+config LGE_BOOT_MARKER
+	bool "LGE early boot screen markers (bring-up)"
+	depends on MACH_LGE
+	default n
+	help
+	  Paint colour bands in the continuous-splash framebuffer at the main
+	  initcall stages, for bring-up debugging without a serial console.
+
 menu "LGE Specific Patches"
 
 config LGE_PM
