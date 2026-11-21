@@ -998,3 +998,5 @@ config QPNP_HAPTIC
 	  on the touch screen.  It uses the Android timed-output framework.
 
 source "drivers/soc/qcom/wcnss/Kconfig"
+
+source "drivers/soc/qcom/lge/Kconfig"
