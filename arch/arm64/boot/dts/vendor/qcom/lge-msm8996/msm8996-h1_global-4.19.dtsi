@@ -49,3 +49,32 @@
 &{/soc/ufshc@624000} {
 	status = "okay";
 };
+
+/* Bootloader continuous-splash framebuffer and pstore area. */
+&{/reserved-memory} {
+	lge_splash_mem: splash@83400000 {
+		reg = <0 0x83400000 0 0x2400000>;
+		no-map;
+	};
+
+	lge_ramoops_mem: ramoops_region@c0000000 {
+		reg = <0 0xc0000000 0 0x100000>;
+		no-map;
+	};
+};
+
+/*
+ * pstore/ramoops backing store (same region the stock DT uses).  The 4.19
+ * driver takes the address from reg, not from memory-region.
+ */
+/ {
+	ramoops@c0000000 {
+		compatible = "ramoops";
+		reg = <0 0xc0000000 0 0x100000>;
+		record-size = <0x8000>;
+		console-size = <0x80000>;
+		pmsg-size = <0x40000>;
+		ftrace-size = <0x20000>;
+	};
+};
+
